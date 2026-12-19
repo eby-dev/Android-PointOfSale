@@ -44,13 +44,6 @@ class PosActivity : BaseActivity() {
         binding = ActivityPosBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        supportActionBar?.apply {
-            setHomeButtonEnabled(true)
-            setDisplayHomeAsUpEnabled(true)
-            setTitle(R.string.all_product)
-            hide()
-        }
-
         binding.ivNoProduct.visibility = View.GONE
         binding.tvNoProduct.visibility = View.GONE
 

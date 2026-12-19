@@ -7,6 +7,12 @@ on:
       - master
       - internal-testing/**
       - play-internal/**
+    # Dependabot Ruby/Bundler bumps do not need to rebuild or redeploy the app.
+    # Pushes that also include source or workflow changes still run normally.
+    paths-ignore:
+      - 'Gemfile'
+      - 'Gemfile.lock'
+      - 'fastlane/Pluginfile'
   workflow_dispatch:
 
 env:

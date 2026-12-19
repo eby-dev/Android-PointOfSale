@@ -2,8 +2,8 @@ source "https://rubygems.org"
 
 gem "rexml", ">= 3.3.2"
 
-# Addressable path normalization and URI display fixes.
-gem "addressable", ">= 2.9.1"
+# Fixes the Addressable security advisories affecting 2.9.2 and earlier.
+gem "addressable", ">= 2.10.0"
 
 # GHSA: Faraday NestedParamsEncoder DoS via unbounded nesting depth.
 # Fixed in 1.10.6 (1.x branch) and 2.14.3 (2.x branch). Since the excon bump

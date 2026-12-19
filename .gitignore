@@ -13,6 +13,8 @@
 /.idea/runConfigurations.xml
 .DS_Store
 /build
+/vendor/bundle/
+/.bundle/
 /captures
 .externalNativeBuild
 .cxx
