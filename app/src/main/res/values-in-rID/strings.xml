@@ -3,6 +3,9 @@
     <string name="welcome">Selamat Datang \ndi App \nPoint Of Sale</string>
     <string name="text_english">Inggris</string>
     <string name="text_indonesia">Indonesia</string>
+    <string name="sample_data_notice_title">Data contoh tersedia</string>
+    <string name="sample_data_notice_message">Aplikasi ini dilengkapi data contoh agar Anda dapat mencoba fitur-fiturnya. Anda dapat menghapus data tersebut kapan saja melalui Pengaturan, lalu pilih Setel ulang.</string>
+    <string name="got_it">Mengerti</string>
 
     <string name="action_settings">Pengaturan</string>
     <string name="add_category">Tambahkan Kategori</string>

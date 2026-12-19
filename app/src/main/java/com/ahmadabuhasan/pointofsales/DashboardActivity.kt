@@ -10,6 +10,7 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
@@ -50,6 +51,8 @@ class DashboardActivity : BaseActivity() {
     companion object {
         private const val FLEXIBLE_APP_UPDATE_REQ_CODE = 123
         private var backPressed: Long = 0
+        private const val PREFS_ONBOARDING = "onboarding"
+        private const val KEY_SAMPLE_DATA_NOTICE_SHOWN = "sample_data_notice_shown"
     }
 
     private lateinit var binding: ActivityDashboardBinding
@@ -79,7 +82,11 @@ class DashboardActivity : BaseActivity() {
             elevation = 0f
         }
 
-        if (Build.VERSION.SDK_INT >= 23) {
+        val shouldShowSampleDataNotice = !getSharedPreferences(PREFS_ONBOARDING, MODE_PRIVATE)
+            .getBoolean(KEY_SAMPLE_DATA_NOTICE_SHOWN, false)
+        if (shouldShowSampleDataNotice) {
+            showSampleDataNotice()
+        } else if (Build.VERSION.SDK_INT >= 23) {
             requestPermission()
         }
 
@@ -95,6 +102,27 @@ class DashboardActivity : BaseActivity() {
         binding.cardOrderList.setOnClickListener { startActivity(Intent(this, OrdersActivity::class.java)) }
         binding.cardReport.setOnClickListener { startActivity(Intent(this, ReportActivity::class.java)) }
         binding.cardSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+    }
+
+    private fun showSampleDataNotice() {
+        // Store this before displaying so recreation or an app update cannot
+        // show the same notice repeatedly after it has been presented once.
+        getSharedPreferences(PREFS_ONBOARDING, MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_SAMPLE_DATA_NOTICE_SHOWN, true)
+            .apply()
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.sample_data_notice_title)
+            .setMessage(R.string.sample_data_notice_message)
+            .setPositiveButton(R.string.got_it) { dialog, _ ->
+                dialog.dismiss()
+                if (Build.VERSION.SDK_INT >= 23) {
+                    requestPermission()
+                }
+            }
+            .setCancelable(false)
+            .show()
     }
 
     override fun onResume() {
