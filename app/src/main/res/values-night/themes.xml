@@ -19,4 +19,10 @@
 
         <item name="android:windowIsTranslucent">true</item>
     </style>
+
+    <!-- POS draws its own toolbar, so it must not reserve space for an ActionBar. -->
+    <style name="Theme.PointOfSale.NoActionBar" parent="Theme.PointOfSale">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
 </resources>

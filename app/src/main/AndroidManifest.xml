@@ -69,7 +69,9 @@
         <activity android:name="com.ahmadabuhasan.pointofsales.expense.ExpenseActivity" />
         <activity android:name="com.ahmadabuhasan.pointofsales.pos.ProductCartActivity" />
         <activity android:name="com.ahmadabuhasan.pointofsales.pos.ScannerActivity" />
-        <activity android:name="com.ahmadabuhasan.pointofsales.pos.PosActivity" />
+        <activity
+            android:name="com.ahmadabuhasan.pointofsales.pos.PosActivity"
+            android:theme="@style/Theme.PointOfSale.NoActionBar" />
         <activity android:name="com.ahmadabuhasan.pointofsales.product.EditProductScannerViewActivity" />
         <activity android:name="com.ahmadabuhasan.pointofsales.product.EditProductActivity" />
         <activity android:name="com.ahmadabuhasan.pointofsales.product.ScannerViewActivity" />

@@ -23,6 +23,12 @@
         <item name="android:windowIsTranslucent">true</item>
     </style>
 
+    <!-- POS draws its own toolbar, so it must not reserve space for an ActionBar. -->
+    <style name="Theme.PointOfSale.NoActionBar" parent="Theme.PointOfSale">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
     <style name="RippleStyleWhite">
         <item name="mrl_rippleAlpha">0.2</item>
         <item name="mrl_rippleColor">#80FFFFFF</item>
