@@ -173,13 +173,23 @@ class DashboardActivity : BaseActivity() {
     }
 
     private fun requestPermission() {
+        val permissions = buildList {
+            add(Manifest.permission.CAMERA)
+
+            // These legacy storage permissions are declared only through API 32.
+            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+                add(Manifest.permission.READ_EXTERNAL_STORAGE)
+                add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            }
+
+            // Notification runtime permission was introduced in Android 13.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+
         Dexter.withContext(this)
-            .withPermissions(
-                Manifest.permission.READ_EXTERNAL_STORAGE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                Manifest.permission.CAMERA,
-                Manifest.permission.POST_NOTIFICATIONS
-            )
+            .withPermissions(permissions)
             .withListener(object : MultiplePermissionsListener {
                 override fun onPermissionsChecked(report: MultiplePermissionsReport) {
                     report.areAllPermissionsGranted()
@@ -189,7 +199,9 @@ class DashboardActivity : BaseActivity() {
                     token.continuePermissionRequest()
                 }
             })
-            .withErrorListener { Toast.makeText(applicationContext, R.string.error, Toast.LENGTH_SHORT).show() }
+            .withErrorListener { error ->
+                Log.e("Permissions", "Permission request failed: $error")
+            }
             .onSameThread()
             .check()
     }
